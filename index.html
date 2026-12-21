@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#112f39">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Port Side Resort Hotel misafir rehberi. Restoranlar, barlar, etkinlikler, otel planı ve konaklama bilgileri.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Port Side Resort Hotel · Misafir Rehberi</title>
+  <link rel="icon" href="assets/port.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/touch.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/icons.js"></script>
+  <script defer src="guide-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero" id="hero">
+    <div class="gallery">
+      <img fetchpriority="high" class="shown" src="assets/images/evening-2160.webp" srcset="assets/images/evening-960.webp 960w, assets/images/evening-2160.webp 2160w" sizes="(max-width: 680px) 92vw, 100vw" alt="Port Side Resort Hotel">
+    </div>
+    <div class="wrap hero-inner">
+      <div class="top">
+        <button class="brand" data-tab="home" aria-label="Port Side Resort Hotel"><img src="assets/images/logo.webp" alt="Port Side Resort Hotel"></button>
+        <div class="top-tools" id="top-tools"></div>
+      </div>
+      <div class="welcome">
+        <h1>Hoş geldiniz</h1>
+        <button class="place" data-tab="plan"></button>
+      </div>
+      <div class="slider"></div>
+    </div>
+  </header>
+  <nav id="nav" class="wrap"></nav>
+  <main id="guide" class="wrap">
+    <div id="content" role="tabpanel" tabindex="-1"></div>
+    <div id="address"></div>
+  </main>
+  <footer class="wrap" id="foot"></footer>
+  <dialog id="drawer" aria-labelledby="dialog-title"></dialog>
+  <noscript>Port Side Resort Hotel · Evren Mah. 29. Sokak No. 2, Evrenseki, Manavgat, Antalya · <a href="tel:+902427630633">+90 242 763 06 33</a></noscript>
+</body>
+</html>
