@@ -379,26 +379,29 @@ iframe{display:block;width:100%;height:100%;border:none;background:#f7f6f3}
 .gala-details .details{padding:21px 28px 28px}
 .gala-details .gala-date{color:#8d5b19;margin-bottom:7px}
 .results [data-entry=gala] img{object-position:right 4%}
-/* The full programme appears inside the second tab. */
-.entertainment{--tab-size:104px}
+/* Only the embedded programme scrolls. Its navigation stays in the viewport. */
+html:has(body[data-panel=fun]){overflow:hidden;overscroll-behavior:none;scroll-padding-top:0}
+body[data-panel=fun]{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;padding-top:env(safe-area-inset-top)}
+body[data-panel=fun] :is(#hero,#address,#foot){display:none}
+body[data-panel=fun] #nav{position:relative;flex:none;margin-top:0;border-radius:0 0 var(--round) var(--round)}
+body[data-panel=fun] :is(#guide,#content),.entertainment{display:flex;flex-direction:column;min-height:0;flex:1}
 .programme-tools,.programme-jumps,.programme-jumps button,.programme-size,.programme-size a,.programme-size button{display:flex;align-items:center;justify-content:center}
-.programme-tools{justify-content:space-between;gap:14px;padding-block:15px}
+.programme-tools{flex:none;justify-content:space-between;gap:14px;padding-block:15px}
 .programme-tools h2{font-size:clamp(26px,2.45vw,36px);margin-right:auto}
 .programme-jumps{gap:6px}
 .programme-jumps button{padding:0 14px;gap:7px;border-radius:40px;font-size:14px;min-height:40px;font-weight:700;background:white;border:1px solid var(--line);white-space:nowrap}
 .programme-jumps [aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
 .programme-size button,.programme-size a{width:40px;height:40px;color:var(--teal);border-radius:50%}
 .programme-size button:hover,.programme-size a:hover,.programme-jumps button:not([aria-pressed=true]):hover{background:#e8efeb}
-.programme-view{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--round);height:max(460px,calc(100dvh - var(--tab-size) - 91px));background:#0d3536}
-.programme-view iframe{background:#0d3536}
+.programme-view{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:0;border-radius:var(--round) var(--round) 0 0;background:#0d3536}
+.programme-view iframe{position:absolute;inset:0;background:#0d3536}
 .programme-wait{position:absolute;inset:0;background:#103941;display:grid;place-items:center;color:#fff;z-index:1;pointer-events:none}
 .programme-wait img{position:absolute;z-index:-1;width:100%;height:100%;opacity:.26}
 .programme-wait span{display:grid;justify-items:center;gap:15px;font-size:15px}
 .programme-wait .loading{background-image:linear-gradient(90deg,transparent,#ffdb9e,transparent)}
-html:has(.entertainment.expanded){overflow:hidden}
-.entertainment.expanded{position:fixed;inset:0;display:flex;flex-direction:column;z-index:10;background:var(--paper);padding-top:env(safe-area-inset-top)}
+.entertainment.expanded{position:fixed;inset:0;margin:0;z-index:10;background:var(--paper);padding-top:env(safe-area-inset-top)}
 .expanded .programme-tools{padding:10px 20px}
-.expanded .programme-view{height:auto;flex:1;border-radius:0}
+.expanded .programme-view{border-radius:0}
 @media(max-width:1100px){
   .gala-banner{padding:22px 28px}
   .gala-copy{font-size:13px}
@@ -412,7 +415,6 @@ html:has(.entertainment.expanded){overflow:hidden}
   .poster-action{gap:6px;padding:10px 12px;font-size:13px}
 }
 @media(max-width:880px){
-  .entertainment{--tab-size:171px}
   .gala-banner{margin-top:23px}
   .gala-banner img{width:52%;object-position:right 5%}
   .invitation{width:48%}
@@ -434,8 +436,8 @@ html:has(.entertainment.expanded){overflow:hidden}
   .gala-banner+.section-title{margin-top:19px}
   .gala-sheet{width:100%}
   .gala-details .details{padding:19px 20px 26px}
-  .entertainment{--tab-size:158px;margin-inline:calc(-1 * var(--edge))}
-  .programme-view{border-radius:0;height:max(385px,calc(100dvh - var(--tab-size) - 64px))}
+  .entertainment{margin-inline:calc(-1 * var(--edge))}
+  .programme-view{border-radius:0}
   .programme-tools,.expanded .programme-tools{padding:9px 9px;gap:5px}
   .programme-jumps{flex:1;justify-content:space-between;gap:4px}
   .programme-jumps button{flex:1 1 auto;font-size:clamp(10px,2.95vw,13px);line-height:1.2;min-height:36px;padding:0 7px;gap:4px}
@@ -452,4 +454,8 @@ html:has(.entertainment.expanded){overflow:hidden}
   .gala-banner{padding-inline:17px}
   .gala-copy{font-size:11.7px}
 }
-@media(max-height:530px){.programme-view{height:calc(100dvh - 66px)}}
+@media(max-height:530px){
+  body[data-panel=fun] #nav [role=tab]{height:38px;gap:0;font-size:12px}
+  body[data-panel=fun] #nav .ico{display:none}
+  .programme-tools,.expanded .programme-tools{padding-block:5px}
+}

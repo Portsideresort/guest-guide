@@ -222,8 +222,8 @@ function entertainment(){
     <div class="programme-tools">
       <h2>${t(GUIDE.program.title)}</h2>
       <div class="programme-jumps">
-        ${[['shows','MoonStar','shows'],['activities','Sun','activities'],['home','LayoutGrid','whole']].map(([id,ic,label])=>
-          `<button data-jump="${id}" aria-controls="programme" aria-pressed="${id==='shows'}">${icon(ic,16)}${ui(label)}</button>`).join('')}
+        ${[['home','LayoutGrid','whole'],['activities','Sun','activities'],['shows','MoonStar','shows']].map(([id,ic,label])=>
+          `<button data-jump="${id}" aria-controls="programme" aria-pressed="${id==='home'}">${icon(ic,16)}${ui(label)}</button>`).join('')}
         <button data-entry="kids">${icon('Baby',17)}${t(GUIDE.kids.title)}</button>
       </div>
       <div class="programme-size">
@@ -243,12 +243,19 @@ function entertainment(){
 }
 function connectProgramme(){
   const frame=$('#programme');
-  frame.dataset.section='shows';
+  frame.dataset.section='home';
   frame.addEventListener('load',()=>{
     if(!frame.isConnected)return;
+    // Only the published guide shares the programme's origin.
+    const doc=frame.contentDocument;
+    if(doc){
+      doc.documentElement.style.overscrollBehaviorY='contain';
+      doc.body.style.overscrollBehaviorY='contain';
+      frame.contentWindow.scrollTo({top:0,behavior:'instant'});
+    }
     frame.dataset.ready='true';
-    // The original resets to its home on load. Navigate only once that has finished.
-    jumpTo(frame.dataset.section);
+    // Honour a shortcut tapped while the programme was still loading.
+    if(frame.dataset.section!=='home')jumpTo(frame.dataset.section);
     const cover=frame.previousElementSibling;
     setTimeout(()=>cover?.remove(),360);
   },{once:true});
@@ -263,6 +270,10 @@ function jumpTo(section){
   frame.dataset.section=section;
   document.querySelectorAll('[data-jump]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jump===section));
   if(frame.dataset.ready){
+    if(section==='home' && frame.contentDocument){
+      frame.contentWindow.scrollTo({top:0,behavior:'instant'});
+      return;
+    }
     const destination=links.program+'#'+section;
     try { frame.contentWindow.location.replace(destination); }
     catch { frame.src=destination; }
@@ -276,7 +287,6 @@ function toggleProgramme(){
   b.title=ui(full?'shrink':'expand');
   b.setAttribute('aria-label',b.title);
   b.innerHTML=icon(full?'Minimize2':'Maximize2',18);
-  if(!full)scrollPanel();
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!drawer.open&&$('.entertainment.expanded'))toggleProgramme();
@@ -326,6 +336,10 @@ function renderPanel(){
   renderAddress();
 }
 function scrollPanel(){
+  if(active==='fun'){
+    window.scrollTo({top:0,behavior:'instant'});
+    return;
+  }
   const y=active==='home'?0:$('#hero').offsetHeight-parseInt(getComputedStyle($('#nav')).getPropertyValue('--overlap'))-4;
   window.scrollTo({top:y,behavior:behavior()});
 }
@@ -337,6 +351,7 @@ function switchTab(key, scroll=true) {
     renderPanel();
     history.pushState({tab:active},'',key==='home'?location.pathname+location.search:'#'+key);
   } else if(active==='plan')selectPin(selected);
+  else if(active==='fun')jumpTo('home');
   if(scroll)scrollPanel();
 }
 function contact() {
